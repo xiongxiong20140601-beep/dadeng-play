@@ -1,0 +1,49 @@
+main #app[data-game="韵律"]:has(.bStudio){padding:0}
+.bStudio{width:100%;min-height:calc(100dvh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:10px;padding:14px 0;user-select:none;-webkit-user-select:none;--gold:#f8d58c}
+.bStudio .captionSlip{font-size:14px;letter-spacing:1px}
+.bStage{width:94%;padding:10px 3%;color:#fff0ce;background:repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 4px),linear-gradient(125deg,#2c5c53,#123738);border:6px double #f1c47c;outline:2px solid #723d26;border-radius:7px;box-shadow:0 6px #693822,0 12px 20px #45230f66}
+.bRow,.bTabs,.bTools{display:flex;align-items:center;justify-content:space-between}
+.bTabs{margin:0 auto 12px;background:linear-gradient(#dbab6c,#dbab6c) center/90% 1px no-repeat}
+.bTabs span{background:#204743;border:1px solid #b99866;padding:4px 9px;border-radius:3px;font-size:clamp(12px,3.4cqw,15px)}
+.bTabs .current{background:#ffdb8b;color:#532f1b;font-weight:bold}
+.bRow{gap:1.5%;padding-top:7px}
+.bRow>div{width:23.8%;position:relative}
+.carving{display:block;width:100%;aspect-ratio:100/184;transform-origin:top left}
+.bRow .carving{filter:brightness(.86);transition:filter .14s}
+.bRow b{display:grid;place-items:center;margin:9px auto 0;border:1px solid #eac17b;border-radius:50%;height:27px;width:27px;font:bold 15px KaiTi,serif;color:var(--gold)}
+.bRow .bright,.bStudio[data-mode=win] .bRow>div{--glass:#ffc355;--center:#fff8bd}
+.bRow .bright .carving,.bStudio[data-mode=win] .bRow .carving{filter:brightness(1.15) drop-shadow(0 0 7px #ffd76d)}
+.bRow .bright b,.bRow .past b{color:#4b3119;background:var(--gold)}
+.bTrack{height:4px;margin:12px 11.8% 8px;background:#ffefbe33;border-radius:4px}
+.bTrack i{display:block;height:100%;background:#ffce62;box-shadow:0 0 5px #ffce62}
+.bTip{font-size:15px;letter-spacing:1px}
+.bStudio .drum{width:clamp(106px,29cqw,142px);aspect-ratio:1;border-radius:50%;border:5px double #ffe09e;box-shadow:0 0 0 3px #834326,0 7px 0 3px #733825,0 13px 18px #44190463,inset 0 0 18px #742515a6;background:radial-gradient(circle at 48% 35%,#d77148,#993727);color:#fff3cf;font:bold clamp(16px,4.5cqw,21px) KaiTi,serif;position:relative;touch-action:none;padding:0;-webkit-tap-highlight-color:transparent}
+.drum:before,.drum:after{content:"";position:absolute;inset:4px;border-radius:50%;border:3px dotted #fdd596;pointer-events:none}
+.drum:after{inset:11px;border:1px solid #ffdb9d88}
+.drum:active{translate:0 4px}
+.bStudio[data-mode=play]:has(.bright:last-child) .drum,.bStudio[data-mode=win] .drum{background:#ffda80;color:#713517;box-shadow:0 0 0 4px #b6662f,0 0 25px #ffca3f}
+.bStudio[data-mode=miss] .bStage{border-color:#ff9478}
+.bStudio[data-mode=miss] .bTip{color:#ffb49c}
+.bStudio[data-mode=win] .bTip{color:#ffe197}
+.bTools{background:#fff7e5ef;border:1px solid #865836;box-shadow:0 3px #69473255;gap:6px;padding:4px;border-radius:5px}
+.bTools button{font-size:14px;border-radius:3px;min-height:38px;background:#dee8d1;padding:5px 10px}
+.bTools .bShow{background:#f6d795}
+.bStudio .soundOptions{max-width:95%}
+.bStudio input{max-width:100%}
+.beatPrint{display:flex;align-items:center;justify-content:space-between;background:#214f49;width:100%;padding:0 3%}
+.views .beatPrint svg{width:23.6%;height:auto;flex:none}
+.bStudio.assembled{background:#0b3434e6;justify-content:center;gap:6dvh}
+.assembled>:not(.bEnd){display:none!important}
+.bEnd{width:91%}
+.bEnd:before{content:"四窗合鸣";display:block;color:#ffebbd;font:bold 28px KaiTi,serif;letter-spacing:5px;margin-bottom:7dvh}
+.bEnd .post.letter,.bEnd .views{overflow:visible}
+.bEnd .post.letter{margin:0 auto 7dvh}
+.bEnd .views:after{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .bright .carving{animation:windowBeat .38s ease-out;transform-origin:center}
+ @keyframes windowBeat{0%{transform:scale(.94)}45%{transform:scale(1.065) translateY(-3px)}}
+ .bStudio[data-mode=win] .drum:after{animation:drumWave .66s ease-out}
+ @keyframes drumWave{from{border:6px solid #ffe69e}to{scale:1.85;opacity:0}}
+}
+@media(max-height:740px){.bStudio{padding:8px 0;gap:10px}.bStudio .drum{width:98px;font-size:16px}.bStage{width:min(94%,57dvh)}.bStudio .captionSlip{padding:4px 12px}.bTabs span{padding:3px 5px}}
+

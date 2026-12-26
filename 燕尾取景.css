@@ -1,0 +1,48 @@
+main #app[data-game="取框"]:has(.ridge){padding:0}
+.ridge{width:100%;min-height:calc(100dvh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:16px 0;user-select:none;-webkit-user-select:none}
+.ridge .captionSlip{font-size:clamp(12px,3.4cqw,15px);padding:9px 12px}
+.camera{width:94%;color:#ffe8b7;background:repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 4px),linear-gradient(135deg,#285451,#102e31);padding:0 3% 13px;border-radius:18px;border:2px solid #47351f;box-shadow:inset 0 0 0 2px #e7bd77,inset 0 0 0 5px #193938,0 5px 0 #674933,0 12px 20px #3621156b}
+.camTop,.camZoom,.camBar,.camNote{display:flex;align-items:center;justify-content:space-between}
+.camTop{font: bold 14px/1.4 KaiTi,serif;letter-spacing:1px;padding:12px 6px 9px}
+.camState:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;box-shadow:0 0 8px currentColor}
+.scope{position:relative;touch-action:none;cursor:grab;overflow:hidden;outline:2px solid #0e2525;box-shadow:0 0 0 3px #ba9b68;border-radius:5px;color:#ffdd78}
+.scope:active{cursor:grabbing}
+.scope svg{width:100%;display:block}
+.guide{filter:drop-shadow(0 1px 3px #261f0d);transform-origin:center}
+.aim{fill:#ffdd7822}
+.aligned :is(.camState,.guide,.camHelp),.aim.hit{color:#96ffcb}
+.miss :is(.camState,.guide,.camHelp){color:#ff987d}
+.exposure{position:absolute;inset:0;opacity:0;background:#fffbe8;pointer-events:none}
+.camera button{min-height:40px;background:transparent;color:inherit;border:1px solid #dcb77d88;padding:4px 10px;border-radius:5px;transition:scale .12s}
+.camera button:active{scale:.91}
+.camZoom{gap:6px;margin-top:6px}
+.camZoom button{font-size:20px;min-width:34px;border:none;padding:2px}
+.camZoom input{width:0;flex:1;accent-color:#ffdc96;cursor:pointer;min-height:36px}
+.camZoom output{font:14px Georgia;min-width:47px}
+.camHelp{font-size:14px;color:#fff7db;letter-spacing:1px}
+.camBar{padding:6px 6% 0;font-size:14px}
+.camBar button:not(#snap){width:70px}
+.camera #snap{color:#fff4d4;display:grid;place-items:center;border:4px solid #fff2ca;border-radius:50%;width:clamp(54px,16cqw,70px);aspect-ratio:1;padding:11px;background:radial-gradient(circle at 48% 24%,#da6946,#973423);box-shadow:inset 0 0 0 2px #752c1d,0 0 0 2px #c39755,0 4px 5px #0007}
+#snap svg{width:100%}
+#snap:disabled{opacity:.45}
+.camRef[aria-pressed=true]{background:#ffdf9d;color:#163836}
+.camNote{background:#fff6deeF;color:#634526;font-size:13px;gap:12px;padding:5px 12px;border:1px solid #ae8857;border-radius:4px}
+.camNote button{min-height:36px;background:#f4d28c;border-radius:3px;padding:3px 11px}
+.ridge.develop{background:#0b3434e8;justify-content:center;gap:6dvh}
+.ridge.develop>:not(.camResult){display:none}
+.camResult{width:91%}
+.camResult:before{content:"燕尾入画";display:block;color:#ffedc6;font:bold 28px KaiTi,serif;letter-spacing:5px;margin-bottom:7dvh}
+.camResult .post.letter{overflow:visible;margin:0 auto 7dvh}
+.camResult .views{z-index:1}
+.camResult .number{z-index:2}
+@media(max-height:730px){.ridge{padding:8px 0;gap:8px}.camera{width:min(95%,56dvh)}.camBar{padding:4px 2% 0}.camera #snap{width:50px;padding:7px}.camTop{padding:8px 3px}.ridge .captionSlip{padding:5px 10px}}
+@media(max-height:550px){.camera{width:min(95%,360px)}}
+@media(prefers-reduced-motion:no-preference){
+ .aim.hit circle{animation:focusRing .32s ease-out;transform-box:fill-box;transform-origin:center}
+ .captured #snap{animation:shutterPress .32s ease-out}
+ .camResult .views:before{content:"";position:absolute;inset:0;background:linear-gradient(107deg,transparent 30%,#ffe6ae86 48%,transparent 66%);animation:printSweep .92s .56s both;pointer-events:none}
+ @keyframes focusRing{from{transform:scale(1.55);opacity:.3}70%{transform:scale(.9)}}
+ @keyframes shutterPress{45%{scale:.85}}
+ @keyframes printSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+}
+

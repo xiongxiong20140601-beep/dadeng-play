@@ -1,0 +1,21 @@
+#bag.pocket,.pocket{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:transparent;color:inherit;border:none;box-shadow:none;border-radius:8px;min-height:44px;padding:0;margin:0;font:bold 16px Georgia;cursor:pointer}
+.pocket svg{width:40px;height:40px;filter:drop-shadow(0 2px 1px #331e101c)}
+.pocket small{font:14px Georgia;color:inherit;opacity:.88}
+.pocket:active{transform:scale(.94)}
+.binding{position:fixed;inset:0;z-index:500;overflow:hidden;perspective:1100px}
+.binding .shade{position:absolute;inset:0;background:radial-gradient(ellipse,#345b53ed,#0c302ff7)}
+.folio{position:absolute;z-index:3;container-type:inline-size;perspective:950px;perspective-origin:left center}
+.paperPage,.bookCover,.inside,.outer{position:absolute;inset:0}
+.paperPage,.inside{display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#d5ad73,#ffefcb 10%,#fff5da 85%,#f3d49c);border:3px solid #be8c46;border-radius:4% 9% 9% 4%;box-shadow:0 4px 0 #e6b869,0 12px 24px #17231e73;outline:1px solid #c59651;outline-offset:-9px;color:#975031;font:6cqw/1.5 SimSun;padding:10% 0}
+.bookCover{transform-origin:left;transform-style:preserve-3d;z-index:4}
+.outer,.inside{backface-visibility:hidden}
+.outer svg{position:absolute;width:133%;height:122%;left:-14%;top:-12%}
+.inside{transform:rotateY(180deg);border-radius:9% 4% 4% 9%;background:linear-gradient(90deg,#ffedc8,#fff5dc 88%,#d1ad73);justify-content:center;gap:4%}
+.inside svg{width:80%;margin:-10% 0 -4%;filter:drop-shadow(0 1px 1px #ad582a)}
+.inside strong{font:bold 11cqw SimSun;letter-spacing:1cqw;color:#275950}
+.inside small{font-size:6cqw}
+#film .station.pocket{background:none;border:0;box-shadow:none;width:auto;height:auto;top:3cqw;right:4cqw;font:4cqw Georgia}
+#film .station.pocket:before{display:none}
+#film .station svg{width:10cqw;height:10cqw}
+#film .station small{font-size:3.5cqw}
+

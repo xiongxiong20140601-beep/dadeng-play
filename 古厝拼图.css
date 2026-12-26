@@ -1,0 +1,44 @@
+#app[data-game="拼图"]{padding:0}
+.house{width:100%;min-height:calc(100dvh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:10px;padding:14px 0;user-select:none;-webkit-user-select:none}
+.house .captionSlip{padding:8px 24px;font-size:14px}
+.house .captionSlip b{color:#a0442e}
+.hFrame,.hTray{padding:9px;background:linear-gradient(105deg,#a66f41,#dfae75 32%,#be8552 90%);border:1px solid #694629;box-shadow:0 4px 0 #795031,0 8px 15px #42240a42,inset 0 0 0 3px #f6d69a,inset 0 0 0 4px #89542f;border-radius:5px}
+.hFrame{width:min(82%,41dvh,350px)}
+.hBoard,.hTray{display:grid;grid-template-columns:repeat(var(--n),1fr);position:relative}
+.hBoard{aspect-ratio:1;background:#f9ecd0;outline:1px solid #613e23}
+.house svg{display:block;width:100%;height:100%;pointer-events:none}
+.hBoard>svg{position:absolute;opacity:.23;filter:sepia(.65);transition:.3s}
+.hBoard.hint>svg{opacity:.9;filter:none}
+.hBoard button,.hTray button,.house .hGhost{position:relative;padding:0;background:none;border:none;border-radius:0;overflow:hidden;min-height:0;aspect-ratio:1;touch-action:none}
+.hBoard button:not(:disabled){box-shadow:inset 0 0 0 1px #926b4266}
+.hBoard button.over{background:#ffca4d55;outline:3px solid #f6ba46;outline-offset:-3px}
+.hTray{width:min(93%,54dvh);grid-template-columns:repeat(4,1fr);gap:7px;padding:12px;background:#255451}
+.hTray:has([data-piece="8"]){grid-template-columns:repeat(5,1fr)}
+.hTray button{border:2px solid #ffebbc;box-shadow:0 2px 3px #0004;cursor:grab;border-radius:3px}
+.hTray button.chosen{outline:3px solid #ffc74f;translate:0 -4px}
+.hTray button.held{opacity:.25}
+.hTray button:disabled{visibility:hidden}
+.hBoard button div,.hTray button div,.hGhost div{position:absolute;width:calc(var(--n)*100%);height:calc(var(--n)*100%)}
+.house .hGhost{position:fixed;left:0;top:0;pointer-events:none;z-index:20;opacity:.86;box-shadow:0 8px 18px #30180075;outline:2px solid #ffe6ab}
+.hTools,.hModes{display:flex;align-items:center;background:#fff7e9fa;border:1px solid #98764e;box-shadow:0 3px 0 #73543555;padding:3px;gap:6px;font-size:clamp(12px,3.5cqw,15px);color:#694023;border-radius:5px}
+.hTools span{min-width:12em}
+.hTools button,.hModes button{padding:5px 9px;min-height:38px;background:#dde7d1;border-radius:3px;color:#234c45}
+.hModes button:last-child,.hTools button[aria-pressed=true]{background:#f5d48c}
+.housePrint{width:100%;display:grid;grid-template-columns:1fr 49cqw 1fr;gap:1cqw}
+.housePrint>div{overflow:hidden;position:relative}
+.housePrint>div:not(:nth-child(2)){border-radius:12cqw 12cqw 0 0}
+.housePrint>div:first-child svg{transform:scale(1.3);transform-origin:center top}
+.housePrint>div:last-child svg{transform:scale(1.3);transform-origin:center bottom}
+.house.finished{background:#0c3837df;justify-content:center;gap:6dvh}
+.house.finished>:is(.hFrame,.hTools,.hTray,.hModes){display:none}
+.hEnd{width:90%}
+.hEnd .letter,.hEnd .views{overflow:visible}
+.hEnd .letter{margin:0 auto 7dvh}
+main #app[data-game="拼图"]:has(.house){padding:0}
+.housePrint>div:not(:nth-child(2)) svg{width:49cqw;position:absolute;top:0}
+.housePrint>div:first-child svg{left:0;transform-origin:left bottom}
+.housePrint>div:last-child svg{right:0;transform-origin:right top}
+.hBoard button:disabled{filter:none}
+.hBoard button.over{box-shadow:inset 0 0 0 4px #f6ba46;z-index:1}
+@media(max-width:355px){.hTools button{padding:4px}.hTools span{min-width:0}}
+

@@ -1,0 +1,122 @@
+:root{--paper:#fff6df;--sea:#22495a;--tea:#755538;--red:#a44432;--trim:#997548}
+body{background:#c4d0c1;color:#433b2d}
+main{padding:10px 16px 24px;background:#fff7e6;max-width:460px;overflow:clip}
+main>header{display:grid;grid-template-columns:1fr auto 1fr;color:var(--sea);padding-bottom:9px}
+#home{justify-self:start;border:1px solid #a98d62;color:var(--sea);padding:6px 10px;background:#fff9eb;border-radius:4px}
+#bag{justify-self:end}
+main>header>b{font:bold 18px KaiTi,SimSun;letter-spacing:1px}
+main:has([data-game]){padding:8px 0 0;background:var(--paper)}
+main:has([data-game]) header{padding:0 14px 8px;color:var(--sea)}
+main:has([data-game]) #home{color:var(--sea);border-color:#ad916a}
+main:has([data-game]) details,main:has([data-game])>button{display:none}
+#app>h1,#app>h2,.kiln:not(.firing) h2{font-family:KaiTi,STKaiti,SimSun,serif;color:var(--sea);letter-spacing:.07em}
+#app>h1{font-size:36px;margin:4px 0}
+#app>h1:after{content:'大嶝';display:inline-block;writing-mode:vertical-rl;font:13px SimSun;padding:3px;margin-left:8px;background:var(--red);border:1px solid var(--paper);outline:1px solid var(--red);color:white;transform:rotate(5deg)}
+#app>h1+p{font-size:14px}
+.banner{background-image:url(海岛序景.jpg);height:auto;aspect-ratio:2;mask-image:linear-gradient(transparent,#000 13%,#000 95%,transparent)}
+.map{background:#dbe5cf;border:1px solid #9a895f;border-radius:3px}
+.map button,.missions button,.album button{border:1px solid #a08a67;background:#fff7e5;border-radius:4px;box-shadow:0 2px #59422426}
+.missions button b{color:var(--sea);font:bold 19px KaiTi,SimSun}
+button.primary,.kiln .collect,.kiln .combine{position:relative;background:#f6d88e;border:1px solid #926633;border-radius:3px;box-shadow:inset 0 0 0 3px #ffecb7,0 3px #b79761;color:#51371d;width:min(76%,304px);letter-spacing:2px}
+button.primary:before,button.primary:after{content:"";position:absolute;left:13px;top:6px;bottom:6px;border-left:1px dashed #996935}
+button.primary:after{left:auto;right:13px}
+.kiln .collect{position:absolute;width:60%}
+#app[data-game]{position:relative;isolation:isolate;container-type:inline-size;min-height:calc(100dvh - 60px);background-color:#d9e7d5;--edge:left}
+#app[data-game]:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--art);background-size:201% 100%;background-position:var(--edge) center;background-repeat:no-repeat}
+#app[data-game="叠花"],#app[data-game="合花"]{--art:url(花墙与花砖.jpg)}
+#app[data-game="韵律"],#app[data-game="配对"]{--art:url(窗格与龙灯.jpg)}
+#app[data-game="取框"],#app[data-game="拼图"]{--art:url(古厝与渔港.jpg)}
+#app:is([data-game="合花"],[data-game="配对"],[data-game="取框"]){--edge:right}
+.kiln:not(.firing){background:transparent;height:calc(100dvh - 60px);min-height:570px;color:var(--sea)}
+.kiln:not(.firing) .glow{display:none}
+.kiln:not(.firing) .khead,.captionSlip{background:#fff7e6f7;border:1px solid #946c48;border-radius:3px;box-shadow:0 3px 0 #684e2f29, inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d5ba86;width:max-content;max-width:94%;color:var(--sea);padding:9px 18px 10px;text-align:center}
+.kiln:not(.firing) .khead{left:50%;transform:translateX(-50%);top:2%;min-width:62%}
+.kiln:not(.firing) .khead div{color:#a84a34;font-size:11px}
+.kiln:not(.firing) h2{font-size:clamp(23px,6.5cqw,30px);margin:2px auto}
+.kiln:not(.firing) .clue{color:#53432d;letter-spacing:0;font-size:14px}
+.kiln:not(.firing) .halo{opacity:.37;filter:brightness(.72)}
+.kiln:not(.firing) .glint{display:none}
+.kiln:not(.firing) .plane:not(.filled){background:#f3eacbca;border:2px dashed #857349}
+.kiln:not(.firing) .plane.current{background:#fff6dd;border-color:#ad472c}
+.kiln:not(.firing) .kilnStage{top:46%;width:min(88cqw,43dvh,386px)}
+.kiln .note:not(:empty),#app[data-game] #msg:not(:empty){width:max-content;max-width:95%;padding:5px 14px;background:#fff7df;border:1px solid var(--trim);color:#624224;margin:0 auto 12px;font-size:14px}
+.kiln .undo{background:#fff6dfeb;border:1px solid var(--trim);color:var(--tea);min-height:44px;padding:4px 12px;margin-top:12px;border-radius:3px}
+.kiln .combine{padding:5px;width:53%;touch-action:none}
+.kiln .combine span,.kiln .combine small{color:#724622}
+.kiln .combine span{line-height:.7}
+.sample[aria-pressed=true]{outline-color:var(--red)}
+#app[data-game]:not(:has(.kiln)){padding:16px 0 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.captionSlip{margin:0 auto;font-size:14px}
+.captionSlip h2{margin:0;color:var(--sea);font:bold clamp(19px,5.6cqw,26px)/1.4 KaiTi,SimSun}
+.captionSlip p{margin:2px 0}
+#app[data-game] :is(.lens,.puzzle,.windows,.deck){margin:auto;width:min(76%,39dvh,330px);box-shadow:0 7px 12px #593b2b52}
+#app[data-game] .puzzle{border:6px double #986d43;background:#c2925b;gap:2px;width:min(71%,35dvh,315px)}
+#app[data-game] .tray{width:88%;gap:5px}
+.tray:has([data-piece="8"]){grid-template-columns:repeat(5,1fr)}
+#app[data-game] .deck{box-shadow:none;max-width:300px}
+#app[data-game] .deck.eight{width:90%;max-width:none}
+#app[data-game] .deck:has(button:nth-child(6)):not(.eight){grid-template-columns:repeat(3,1fr);width:88%;max-width:365px}
+.deck .down:after{content:"✤";background:repeating-linear-gradient(45deg,#255659 0 7px,#326566 7px 8px);border-radius:4px}
+#app[data-game] .windows{width:80%;border:6px double #654936}
+#app[data-game] :is(label,small:not(.combine small)){background:#fff6dfee;padding:5px 9px;color:#674427;font-size:13px}
+#app[data-game] button.primary{margin:0 auto}
+#app[data-game] #msg{margin:0 auto;min-height:0}
+#app[data-game] #msg:empty{display:none}
+@media(max-height:710px){.kiln:not(.firing) .kilnStage{width:min(77cqw,38dvh);top:45%}.kiln:not(.firing) .khead{padding-block:5px}.kiln .note:not(:empty){margin-bottom:6px}.kiln .undo{margin-top:6px}.tools{bottom:1%}}
+#app[data-game="配对"] .captionSlip{margin-top:clamp(70px,14dvh,128px)}
+#app[data-game="配对"] .deck{gap:10px}
+#app[data-game="配对"] .down:after{background:repeating-linear-gradient(55deg,#234f54 0 6px,#305e5c 6px 7px);color:#ffdd94;border-color:#eab76a}
+#app .soundOptions{display:block;margin:0;padding:6px 14px;background:var(--paper);border:1px solid var(--trim);border-radius:4px}
+.soundOptions label{display:block}
+#app[data-game] #again{max-width:184px}
+#app[data-game] .captionSlip{font-size:clamp(12px,3.55cqw,15px);text-wrap:balance}
+#app[data-game] .windows{border:5px double #a16f3e;box-shadow:0 0 0 3px #553d2d,0 8px 14px #51392160;background:repeating-linear-gradient(#bc6545 0 14px,#e3966c 14px 16px)}
+#app[data-game] .windows b{background:repeating-linear-gradient(45deg,transparent 0 12px,#d9a96766 12px 14px),repeating-linear-gradient(-45deg,#254f46 0 12px,#b29760 12px 14px)}
+#app[data-game] .windows b.lit{background:#ffcf64}
+@media(max-height:690px){#app[data-game="配对"] .captionSlip{margin-top:11dvh}#app[data-game="配对"] .deck:not(.eight){width:68%}}
+/* 建筑名录、到达选择与地图演示 */
+main:has(.painted,.tour){padding:8px 0 0}
+main:has(.painted,.tour) header{padding:0 14px 8px}
+.painted{background:var(--view) var(--x) var(--y)/201% 201% no-repeat}
+.island,.courtyard{display:flex;flex-direction:column;align-items:center;min-height:calc(100dvh - 60px);padding:18px 12px 24px;container-type:inline-size}
+.paperTitle,.ribbon,.guideBar{background:#fff6dff5;border:1px solid #986b45;color:#22495a;padding:9px 16px;box-shadow:0 3px 0 #80553738,inset 0 0 0 3px #fff6df,inset 0 0 0 4px #caa671;border-radius:3px}
+.paperTitle span,.guideBar,.ribbon{font-size:14px}
+.paperTitle h1,.paperTitle h2,.arrival h2,.tour h2{font:bold 30px/1.25 KaiTi,SimSun;letter-spacing:3px;margin:3px 0}
+.paperTitle h1:after{content:'大嶝';display:inline-block;writing-mode:vertical-rl;font:12px SimSun;padding:3px;background:#ac4935;color:white;transform:rotate(5deg);margin-left:6px}
+.guideBar{margin-top:auto;margin-bottom:10px;padding:6px 14px}
+.island .paperTitle{margin-bottom:clamp(85px,18dvh,210px)}
+.courts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.courts button{border:1px solid #825f3c;border-radius:4px;background:#fff8e7f5;padding:7px 0;box-shadow:0 3px 0 #8156384a;color:#294655}
+.courts b,.courts span,.courts small{display:block}
+.courts b{font:bold clamp(14px,4.2cqw,18px)/1.55 KaiTi,SimSun}
+.courts span,.courts small{font-size:12px;color:#715941}
+.courts .nearby{background:#23564f;color:#fff7d9;box-shadow:inset 0 0 0 3px #23564f,inset 0 0 0 4px #f5c373,0 3px 0 #8156384a}
+.nearby span,.nearby small{color:#ffdc91}
+.courtyard{padding-bottom:5dvh}
+.courtyard .paperTitle{min-width:52%}
+.choices{width:92%;margin-top:auto;padding-top:220px}
+.ribbon{display:inline-block;padding:7px 18px}
+.choices button{background:#fff7e3f7;box-shadow:0 4px 0 #61362048,inset 0 0 0 4px #fff4d8,inset 0 0 0 5px #c69f67;margin:12px 0 0;border-radius:4px;padding:13px 16px;color:#22495a}
+.choices button b{font:bold clamp(18px,5cqw,22px) KaiTi,SimSun}
+.choices em{margin-left:auto;font:32px Georgia;color:#a94732}
+.choices .art{width:24%}
+.choices .art svg{width:100%}
+.choices small{color:#a4412b}
+.arrival{width:min(88vw,345px);padding:0 0 20px;color:#234857;background:#fff6e2;border:4px double #9e764b;border-radius:8px;text-align:center}
+.arrival::backdrop{background:#102e35a3;backdrop-filter:blur(3px)}
+.vignette{height:148px;background-size:201% auto;background-position:var(--x) calc(18% + var(--y)*.65)}
+.arrival .cancel{position:absolute;right:8px;top:8px;width:44px;border-radius:50%;font-size:24px;padding:0}
+.arrival h2{font-size:26px;margin:15px auto 5px}
+.arrival b{color:#af4628}
+.arrival p{font-size:14px;margin:4px}
+.arrival #trial,.arrival small{display:block;margin:4px auto}
+.arrival #trial{width:76%;border-radius:3px;background:#275951;color:#fff6da}
+.tour{padding:18px;color:#22495a}
+.chart{position:relative;aspect-ratio:1;background:#9cc9c5;border:4px double #855d3b}
+.chart svg{width:100%;height:100%}
+.chart button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-height:44px;width:44px;padding:0;border-color:#a57947}
+.chart .here{background:#23564f;color:white}
+.chart .goal{background:#ae462f;color:white;outline:4px solid #fcd879}
+#stop{display:block;margin:auto}
+@media(max-width:360px){.courts{gap:5px}.courts small{font-size:11px}.choices{width:98%}.choices button{gap:8px}.choices b{font-size:17px}}
+
