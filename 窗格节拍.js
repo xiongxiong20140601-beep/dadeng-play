@@ -64,13 +64,13 @@ const beatKit=(()=>{
    close(){cancel();if(url)URL.revokeObjectURL(url);ctx?.close()}
   }
  }
- function mount(root,id,reduced,postcard,finish,demo){
+ function mount(root,id,reduced,postcard,finish,demo,session=null){
   const q=s=>root.querySelector(s),bank=soundBank()
   root.innerHTML=`<section class="bStudio">
    <div class="captionSlip"><h2>窗格有节拍</h2>跟着窗花数，第四拍敲一下</div>
    <div class="bStage">
     <div class="bTabs"><span>听示范</span><span>跟拍练习</span><span>正式挑战</span></div>
-    <div class="bRow">${times(4,k=>'<div>'+pane(k,id)+'<b>'+'一二三四'[k]+'</b></div>')}</div>
+    <div class="bRow">${times(4,k=>'<div><div class="bWindow"><span>'+pane(k,id)+'</span><span>'+pane(k,id)+'</span><i></i></div><b>'+'一二三四'[k]+'</b></div>')}</div>
     <div class="bTrack"><i></i></div>
     <div class="bTip" role="status"></div>
    </div>
@@ -86,19 +86,39 @@ const beatKit=(()=>{
   function anim(el,frames,duration,delay=0){
    if(!reduced)el.animate(frames,{duration,delay,easing:'ease-out',fill:'backwards'})
   }
+
+  const beatMs=650,litMs=650
+  const panorama='印象大嶝.jpg'
+  row.style.setProperty('--panorama','url("'+panorama+'")')
+  const windows=[...row.querySelectorAll('.bWindow')]
+  function resetWindows(){
+   for(const win of windows)win.getAnimations({subtree:true}).forEach(a=>a.cancel())
+  }
+  function scheduleWindows(){
+   resetWindows()
+   windows.forEach((win,k)=>{
+    const delay=start+k*period-performance.now()
+    const fade=150/litMs
+    win.lastElementChild.animate([{opacity:0},{opacity:1,offset:fade},{opacity:1,offset:1-fade},{opacity:0}],{duration:litMs,delay})
+    for(const leaf of win.querySelectorAll('span')){
+     leaf.animate([{transform:leaf===win.firstElementChild?'rotateY(-70deg)':'rotateY(70deg)'},{transform:'rotateY(0deg)'}],
+      {delay:delay+(litMs-300)/2,duration:reduced?0:300,easing:'ease-in-out',fill:'forwards'})
+    }
+   })
+  }
   function light(k){
    lit=k
    Array.from(row.children).forEach((el,j)=>el.className=j===k?'bright':j<k?'past':'')
   }
   function rest(message){
-   state='idle';desk.dataset.mode='idle';light(-1);track.style.width='0%'
+   resetWindows();state='idle';desk.dataset.mode='idle';light(-1);track.style.width='0%'
    Array.from(q('.bTabs').children).forEach((el,j)=>el.classList.toggle('current',j===phase))
    drum.textContent=['开始示范','开始练习','开始挑战'][phase]
    tip.textContent=message
   }
   function halt(){cancelAnimationFrame(raf);bank.cancel()}
   function miss(text){
-   halt();state='wait';desk.dataset.mode='miss';tip.textContent=text;drum.textContent='再试一次'
+   halt();resetWindows();state='wait';desk.dataset.mode='miss';tip.textContent=text;drum.textContent='再试一次'
    bank.pulse(5)
    anim(row,[{translate:'0'},{translate:'-6px'},{translate:'5px'},{translate:'-3px'},{translate:'0'}],320)
    later(650,()=>rest(text))
@@ -111,7 +131,7 @@ const beatKit=(()=>{
     if(k===3&&phase)drum.textContent='敲'
    }
    track.style.width=clampPercent(t/(3*period))+'%'
-   if(t>period*3+(phase===2?340:450)){
+   if(t>=period*3+litMs){
     if(!phase){phase=1;rest('示范结束，轮到你了')}
     else miss('错过了第四拍，跟着亮窗再试')
     return
@@ -121,8 +141,8 @@ const beatKit=(()=>{
   function clampPercent(t){return Math.max(0,Math.min(100,t*100))}
   function begin(){
    halt();state='play';desk.dataset.mode='play'
-   period=[680,720,640][phase];start=performance.now()+100
-   bank.schedule(period)
+   period=beatMs;start=performance.now()+100
+   scheduleWindows();bank.schedule(period)
    drum.textContent=phase?'等第四拍':'示范中';tip.textContent='准备';tick()
   }
   function press(e){
@@ -131,19 +151,19 @@ const beatKit=(()=>{
    if(state==='idle'){begin();return}
    if(!phase)return
    const t=(e.timeStamp||performance.now())-start-period*3
-   if(t<-(phase===1?180:140)||t>(phase===1?450:340))return miss(t<0?'早了一点，等第四扇亮起':'晚了一点，亮起就敲')
+   if(t<0||t>=litMs)return miss(t<0?'早了一点，等第四扇亮起':'晚了一点，亮起就敲')
    halt();state='wait';light(3);track.style.width='100%';desk.dataset.mode='win'
-   tip.textContent=Math.abs(t)<95?'正中拍点！':'合拍！';drum.textContent='✓'
+   tip.textContent=Math.abs(t-litMs/2)<=100?'正中拍点！':'合拍！';drum.textContent='✓'
    bank.pulse(4)
    anim(drum,[{scale:.88},{scale:1.12},{scale:1}],400)
-   if(phase===1){phase=2;later(800,()=>rest('练习完成，节拍会稍快一点'))}
-   else later(580,assemble)
+   if(phase===1){phase=2;later(800,()=>rest('练习完成，保持相同节拍'))}
+   else later(Math.max(580,litMs-t+30),assemble)
   }
   drum.onpointerdown=e=>{if(e.button===0&&e.isPrimary)press(e)}
   drum.onclick=e=>{if(!e.detail)press(e)}
   function assemble(){
-   halt();state='done';desk.dataset.mode='win'
-   const before=Array.from(row.querySelectorAll('svg'),el=>el.getBoundingClientRect())
+   halt();resetWindows();state='done';desk.dataset.mode='win'
+   const before=Array.from(windows,el=>el.getBoundingClientRect())
    end.innerHTML=postcard(id)+'<button class="primary">获取明信片</button>'
    desk.classList.add('assembled');end.hidden=false
    const pieces=end.querySelectorAll('.carving')
@@ -166,6 +186,10 @@ const beatKit=(()=>{
   q('.bRestart').onclick=()=>{if(state==='wait'||state==='done')return;halt();phase=0;rest('第四扇亮起时，跟着敲一下')}
   q('input').onchange=e=>{if(e.target.files[0])bank.load(e.target.files[0])}
   if(demo)q('.bShow').onclick=()=>{if(state==='wait'||state==='done')return;bank.enable();assemble()}
+  if(session){
+   if(session.muted){q('.bMute').click();q('.bMute').disabled=true}
+   session.suspend=()=>{if(state==='play'){halt();rest('已暂停，重新开始这一段')}else bank.cancel()}
+  }
   function hide(){if(document.hidden&&state==='play'){halt();rest('已暂停，重新开始这一段')}}
   document.addEventListener('visibilitychange',hide)
   rest('先听一遍，留意第四扇窗')

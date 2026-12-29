@@ -46,7 +46,7 @@ const pairKit=(()=>{
   message('轻点翻牌')
   q('#again').onclick=restart
   function leave(){
-   if(!live||ended)return
+   if(!live||ended||order.length!==ids.length)return
    ended=true;finish()
   }
   q('.pairSkip').onclick=leave

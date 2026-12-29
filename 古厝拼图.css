@@ -7,7 +7,7 @@
 .hBoard,.hTray{display:grid;grid-template-columns:repeat(var(--n),1fr);position:relative}
 .hBoard{aspect-ratio:1;background:#f9ecd0;outline:1px solid #613e23}
 .house svg{display:block;width:100%;height:100%;pointer-events:none}
-.hBoard>svg{position:absolute;opacity:.23;filter:sepia(.65);transition:.3s}
+.hBoard>svg{position:absolute;opacity:.115;filter:sepia(.65);transition:.3s}
 .hBoard.hint>svg{opacity:.9;filter:none}
 .hBoard button,.hTray button,.house .hGhost{position:relative;padding:0;background:none;border:none;border-radius:0;overflow:hidden;min-height:0;aspect-ratio:1;touch-action:none}
 .hBoard button:not(:disabled){box-shadow:inset 0 0 0 1px #926b4266}

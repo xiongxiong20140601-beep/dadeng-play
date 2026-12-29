@@ -24,9 +24,12 @@ const tileKit=(()=>{
   return '<div class="tilePrint">'+strip(pieces)+'<div>'+full+'</div>'+strip([...pieces].reverse())+'</div>'
  }
  const names=['四角花边','双叶枝蔓','八瓣花心','圆珠花边','单叶花环','五瓣花心']
- function mount(root,id,merge,shuffle,onReward,reduced){
-  const {draw,full}=design(id)
-  const selected=new Set(),order=shuffle([0,1,2,5]),pairs=[0,1,2].map(i=>shuffle([i,i+3]))
+ function mount(root,id,merge,shuffle,onReward,reduced,session=null){
+  const defaults=design(id),rule=session?.rule
+  const layer=url=>'<image width="300" height="300" href="'+url.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"/>'
+  const draw=rule?.images?keys=>'<svg viewBox="0 0 300 300">'+(rule.base?layer(rule.base):'<rect width="300" height="300" fill="#fff1ce"/>')+keys.map(k=>layer(rule.images[k])).join('')+'</svg>':defaults.draw
+  const full=rule?.full?'<svg viewBox="0 0 300 300">'+layer(rule.full)+'</svg>':draw([0,1,2])
+  const selected=new Set(),order=shuffle(session?.rule?.layers??[0,1,2,5]),pairs=[0,1,2].map(i=>shuffle([i,i+3]))
   let active=0,finished=false,ready=false,pointer=null,dy=0,timer
   const q=s=>root.querySelector(s),many=s=>[...root.querySelectorAll(s)]
   const halo='<svg class="halo" viewBox="-180 -180 360 360">'+ring(16,path('M0 -117Q-32 -148 0 -177Q32 -148 0 -117','none','#efc06a',.8)+dot(0,-160,2,'#ffdf90'))+'<circle r="141" fill="none" stroke="#f0c278"/><circle r="147" fill="none" stroke="#f0c278"/></svg>'
@@ -44,7 +47,14 @@ const tileKit=(()=>{
   const stage=q('.kilnStage'),scene=q('.kiln'),samples=q('.samples'),note=q('.note'),clue=q('.clue')
   function done(){
    if(finished)return
-   finished=true;scene.classList.add('firing')
+   finished=true
+   if(session?.rule){
+    q('.flat').innerHTML=full
+    scene.inert=true
+    timer=setTimeout(onReward,reduced?0:260)
+    return
+   }
+   scene.classList.add('firing')
    q('.tools').hidden=true
    q('h2').textContent='花开嶝岛';clue.textContent='三层相合，花砖成形'
    timer=setTimeout(()=>{
@@ -72,7 +82,7 @@ const tileKit=(()=>{
     clue.textContent=['找四角都有小花的边框','找成对舒展的枝叶','找八瓣的花心'][active]
     note.textContent=['一　花边','二　枝叶','三　花心'][active]
    }else{
-    clue.textContent='四角小花、成对的叶、八瓣花心'
+    clue.textContent=session?.hint||'四角小花、成对的叶、八瓣花心'
     q('.flat').innerHTML=draw([...selected].sort())
     note.textContent=selected.size===3?'再看看花瓣，点已选纹样可撤回':'从四张里找出三张 · 已选 '+selected.size+' 张'
    }
@@ -89,7 +99,8 @@ const tileKit=(()=>{
      else if(selected.size<3)selected.add(k)
      update()
      if(!reduced)q('.flat svg').animate([{transform:'scale(.94)',opacity:.74},{transform:'scale(1)',opacity:1}],250)
-     if(selected.size===3&&!selected.has(5))done()
+     session?.status("playing",selected.size)
+     if(rule?rule.matches(selected):selected.size===3&&!selected.has(5))done()
     }
    })
   }
